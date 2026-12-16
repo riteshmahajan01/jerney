@@ -27,7 +27,7 @@ spec:
           effect: "NoSchedule"
       containers:
         - name: frontend
-          image: ghcr.io/riteshmahajan01/jerney/jerney-frontend:edd3510
+          image: ghcr.io/riteshmahajan01/jerney/jerney-frontend:fd458d9
           imagePullPolicy: Always
           ports:
             - containerPort: 8080

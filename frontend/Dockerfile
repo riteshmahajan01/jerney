@@ -1,5 +1,5 @@
 # ------Build stage --------
-FROM node:20-alpine AS builder
+FROM node:24-alpine3.24 AS builder
 
 WORKDIR /app
 
@@ -11,11 +11,9 @@ COPY . .
 
 RUN npm run build
 
-# -------- Final Stage -----------
-    
 
 # -------- Final Stage -----------
-FROM nginx:1.27-alpine AS production
+FROM nginx:stable-alpine3.24 AS production
 
 RUN sed -i -E 's#pid[[:space:]]+/run/nginx\.pid;#pid /tmp/nginx.pid;#' /etc/nginx/nginx.conf
 

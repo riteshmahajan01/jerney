@@ -1,4 +1,4 @@
-FROM node:20-alpine AS build
+FROM node:24-alpine3.24 AS build
 
 WORKDIR /app
 
@@ -8,11 +8,12 @@ RUN npm ci && npm cache clean --force
 
 # -------- Production stage ---------
 
-FROM node:20-alpine AS production
+FROM node:24-alpine3.24 AS production
 
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 
-RUN apk --no-cache add dumb-init
+RUN apk update && apk upgrade --no-cache && \
+    apk --no-cache add dumb-init
 
 WORKDIR /app
 
